@@ -19,7 +19,9 @@
 
   --team-primary: var(--flames-primary);
   --team-secondary: var(--flames-secondary);
-  --team-accent: var(--flames-accent); 
+  --team-accent: var(--flames-accent);
+  
+  --opponent-primary: navy;
 
   /* Team Colour Constants */
   
@@ -158,5 +160,36 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
+} 
+
+#ourTeam {
+  background-color: var(--team-primary);
 }
 
+#opponentTeam {
+  background-color: var(--opponent-primary);
+}
+
+#ourInfo {
+  background-color: oklch(from var(--team-primary) calc(l + 0.15) c h);
+  color: white;
+}
+
+#opponentInfo {
+  background-color: oklch(from var(--opponent-primary) calc(l + 0.15) c h);
+  color: white;
+}
+
+.sideBySideContainer {
+  display: flex;
+}
+
+.teamBox {
+  flex: 1;
+}
+
+.logo {
+  padding-top: 2%;
+  padding-bottom: 2%;
+  max-height: 100px;
+}

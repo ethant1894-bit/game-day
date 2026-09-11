@@ -14,8 +14,6 @@ function Header() {
                     <li><a href="#">Team Info</a></li>
                 </ul>
             </nav>
-            <img src="https://placehold.co/600x400" alt="Placeholder 16:9 Image">
-                </img>
         </header>
     );
 }
