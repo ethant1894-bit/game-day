@@ -7,11 +7,11 @@ function Header() {
             </div>
             <nav className='navBar'>
                 <ul>
-                    <li><a href="#">Matchup</a></li>
-                    <li><a href="#">Stats Leaders</a></li>
-                    <li><a href="#">Players</a></li>
-                    <li><a href="#">HtH Stats</a></li>
-                    <li><a href="#">Team Info</a></li>
+                    <li><a href="#" className='navBarLink'>Matchup</a></li>
+                    <li><a href="#" className='navBarLink'>Stats Leaders</a></li>
+                    <li><a href="#" className='navBarLink'>Players</a></li>
+                    <li><a href="#" className='navBarLink'>HtH Stats</a></li>
+                    <li><a href="#" className='navBarLink'>Live Score</a></li>
                 </ul>
             </nav>
         </header>

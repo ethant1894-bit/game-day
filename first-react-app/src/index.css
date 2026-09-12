@@ -149,9 +149,17 @@ nav {
   background-color: var(--team-accent);
 }
 
-a {
+
+.navBarLink {
   color: var(--team-primary);
-  min-height: 60px;
+  min-height: 45px;
+  display: flex; 
+  align-items: center;
+  transition: transform 0.3s; 
+}
+
+.navBarLink:hover {
+  transform: scale(1.1);
 }
 
 .title {
@@ -192,4 +200,9 @@ a {
   padding-top: 2%;
   padding-bottom: 2%;
   max-height: 100px;
+}
+
+.standingsText {
+  font-size: 50px;
+  margin: 10px;
 }
