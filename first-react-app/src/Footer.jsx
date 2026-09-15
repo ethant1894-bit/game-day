@@ -9,6 +9,9 @@ function Footer() {
             <div className="footer">
                 <h4>Created by Ethan Tino</h4>
             </div>
+            <div className="yellowDiv">
+                <h3 className='bodyH3'>Not affiliated with the NHL.</h3>
+            </div>
         </footer>
     );
 

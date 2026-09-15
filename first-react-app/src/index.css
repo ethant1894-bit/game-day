@@ -224,11 +224,26 @@ nav {
 
 .logo {
   padding-top: 2%;
-  padding-bottom: 2%;
+  padding-bottom: 0.5%;
   max-height: 100px;
 }
 
 .standingsText {
   font-size: 50px;
-  margin: 10px;
+  margin-top: 0px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: 40px;
+  color: var(--team-secondary);
+  margin-top: 0px;
+  margin-bottom: 25px;
+}
+
+.scoreTitle {
+  font-size: 30px;
+  color: var(--team-secondary);
+  margin-top: 15px;
+  margin-bottom: 0px;
 }
