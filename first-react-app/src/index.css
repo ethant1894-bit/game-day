@@ -80,12 +80,6 @@ body {
   box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
 
 h1 {
   font-weight: bold;
@@ -102,17 +96,21 @@ h1 {
   align-items: center;
   justify-content: center;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
+
+
 p {
   margin: 0;
+}
+
+
+h4 {
+  font-size: 15px;
+  color: var(--team-accent);
+}
+
+.bodyH3 {
+  font-size: 15px;
+  color: var(--team-primary);
 }
 
 code,
@@ -149,6 +147,14 @@ nav {
   background-color: var(--team-accent);
 }
 
+.yellowDiv {
+  background-color: var(--team-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  max-height: 30px;
+}
 
 .navBarLink {
   color: var(--team-primary);
@@ -170,20 +176,31 @@ nav {
   justify-content: center;
 } 
 
-#ourTeam {
+.footer {
   background-color: var(--team-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  max-height: 30px;
 }
 
-#opponentTeam {
+.ourTeam {
+  background-color: var(--team-primary);
+  color: white;
+}
+
+.opponentTeam {
   background-color: var(--opponent-primary);
+  color: white;
 }
 
-#ourInfo {
+.ourInfo {
   background-color: oklch(from var(--team-primary) calc(l + 0.15) c h);
   color: white;
 }
 
-#opponentInfo {
+.opponentInfo {
   background-color: oklch(from var(--opponent-primary) calc(l + 0.15) c h);
   color: white;
 }
@@ -194,6 +211,15 @@ nav {
 
 .teamBox {
   flex: 1;
+  transition: transform 0.3s;
+
+}
+
+.teamBox:hover {
+  position: relative;
+  z-index: 99;
+  transform: scale(1.1);
+  
 }
 
 .logo {

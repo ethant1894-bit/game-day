@@ -1,10 +1,12 @@
 import Header from "./Header"
-import Matchup from "./Body";
+import Body from "./Body";
+import Footer from "./Footer"
 function App() {
   return(
     <>
       <Header></Header>
-      <Matchup></Matchup>
+      <Body></Body>
+      <Footer></Footer>
     </>
   );
 }
