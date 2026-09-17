@@ -16,13 +16,16 @@ const LEAGUE_RANK = 8;
 const L_TEN_WINS = 9;
 const L_TEN_LOSSES = 10;
 const L_TEN_OT_LOSSES = 11;
+const DIVISION_NAME = 12;
 
 app.use(cors());
 app.use(express.json());
-updateTeamInfo('CGY');
+updateTeamInfo('CGY', 'EDM');
 
-async function updateTeamInfo(teamAbbrev) {
+async function updateTeamInfo(teamAbbrev, oppAbbrev) {
     let teamValues = await getMatchupData(teamAbbrev);
+    let opValues = await getMatchupData(oppAbbrev);
+
     let teamWins = teamValues[WINS];
     let teamLosses = teamValues[LOSSES];
     let teamOtLosses = teamValues[OT_LOSSES];
@@ -35,6 +38,21 @@ async function updateTeamInfo(teamAbbrev) {
     let teamLastTenWins = teamValues[L_TEN_WINS];
     let teamLastTenLosses = teamValues[L_TEN_LOSSES];
     let teamLastTenOtLosses = teamValues[L_TEN_OT_LOSSES];
+    let teamDivison = teamValues[DIVISION_NAME];
+
+    let opWins = opValues[WINS];
+    let opLosses = opValues[LOSSES];
+    let opOtLosses = opValues[OT_LOSSES];
+    let opGoalsFor = opValues[GOALS_FOR];
+    let opGoalsAgainst = opValues[GOALS_AGAINST];
+    let opStreakType = opValues[STREAK_TYPE];
+    let opStreakLength = opValues[STREAK_LENGTH];
+    let opDivStandings = opValues[DIV_RANK];
+    let opLeagueStandings = opValues[LEAGUE_RANK];
+    let opLastTenWins = opValues[L_TEN_WINS];
+    let opLastTenLosses = opValues[L_TEN_LOSSES];
+    let opLastTenOtLosses = opValues[L_TEN_OT_LOSSES];
+    let opDivision = opValues[DIVISION_NAME];    
 
     app.get('/teamStats', (req, res) => {
         const sendData =  {
@@ -49,7 +67,21 @@ async function updateTeamInfo(teamAbbrev) {
             teamLeagueRank: teamLeagueStandings,
             teamLTenW: teamLastTenWins,
             teamLTenL: teamLastTenLosses,
-            teamLTenOTL: teamLastTenOtLosses
+            teamLTenOTL: teamLastTenOtLosses,
+            teamDiv: teamDivison,
+            opWs: opWins,
+            opLs: opLosses,
+            opOTLs: opOtLosses,
+            opGF: opGoalsFor,
+            opGA: opGoalsAgainst,
+            opStreakT: opStreakType,
+            opStreakL: opStreakLength,
+            opDivRank: opDivStandings,
+            opLeagueRank: opLeagueStandings,
+            opLTenW: opLastTenWins,
+            opLTenL: opLastTenLosses,
+            opLTenOTL: opLastTenOtLosses,
+            opDiv: opDivision
         };
         res.json(sendData);
     });
@@ -86,6 +118,7 @@ async function getMatchupData(teamAbbrev) {
             returnArray[L_TEN_WINS] = teamStandings.l10Wins;
             returnArray[L_TEN_LOSSES] = teamStandings.l10Losses;
             returnArray[L_TEN_OT_LOSSES] = teamStandings.l10OtLosses;
+            returnArray[DIVISION_NAME] = teamStandings.divisionName;
             return returnArray;
         }
     } catch (error) {
