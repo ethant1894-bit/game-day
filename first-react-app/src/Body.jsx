@@ -56,6 +56,15 @@ function Body() {
     let opGoalsAgainst = backendData.opGA;
     let opGoalDiff = opGoalsFor - opGoalsAgainst;
     
+    let lastGameAwayScore = backendData.lastGameAScore;
+    let lastGameAwayAbbrev = backendData.lastGameAAbbrev;
+    let lastGameHomeScore = backendData.lastGameHScore;
+    let lastGameHomeAbbrev = backendData.lastGameHAbbrev;
+
+    let opLastGameAwayScore = backendData.opLastGameAScore;
+    let opLastGameAwayAbbrev = backendData.opLastGameAAbbrev;
+    let opLastGameHomeScore = backendData.opLastGameHScore;
+    let opLastGameHomeAbbrev = backendData.opLastGameHAbbrev;
 
     return(      
         <>
@@ -108,11 +117,11 @@ function Body() {
             <div className='sideBySideContainer'>
                 <div className='teamBox ourTeam'>
                     <h3 className='scoreTitle'>Last Game: </h3><br></br>
-                    <h2>PLACEHOLDER TEXT</h2>
+                    <h2>{lastGameAwayAbbrev} {lastGameAwayScore} - {lastGameHomeScore} {lastGameHomeAbbrev}</h2>
                 </div>
                 <div className='teamBox opponentTeam'>
                     <h3 className='scoreTitle'>Last Game:</h3> <br></br>
-                    <h2>PLACERHOLDER TEXT</h2>
+                    <h2>{opLastGameAwayAbbrev} {opLastGameAwayScore} - {opLastGameHomeScore} {opLastGameHomeAbbrev}</h2>
                 </div>
             </div>
         </>

@@ -18,6 +18,11 @@ const L_TEN_LOSSES = 10;
 const L_TEN_OT_LOSSES = 11;
 const DIVISION_NAME = 12;
 
+const LAST_GAME_AWAY_SCORE = 0;
+const LAST_GAME_AWAY_ABBREV = 1;
+const LAST_GAME_HOME_SCORE = 2;
+const LAST_GAME_HOME_ABBREV = 3;
+
 app.use(cors());
 app.use(express.json());
 updateTeamInfo('CGY', 'EDM');
@@ -25,6 +30,8 @@ updateTeamInfo('CGY', 'EDM');
 async function updateTeamInfo(teamAbbrev, oppAbbrev) {
     let teamValues = await getMatchupData(teamAbbrev);
     let opValues = await getMatchupData(oppAbbrev);
+    let lastGame = await getLastGameData(teamAbbrev);
+    let opLastGame = await getLastGameData(oppAbbrev);
 
     let teamWins = teamValues[WINS];
     let teamLosses = teamValues[LOSSES];
@@ -54,6 +61,16 @@ async function updateTeamInfo(teamAbbrev, oppAbbrev) {
     let opLastTenOtLosses = opValues[L_TEN_OT_LOSSES];
     let opDivision = opValues[DIVISION_NAME];    
 
+    let lastGameAwayScore = lastGame[LAST_GAME_AWAY_SCORE];
+    let lastGameAwayAbbrev = lastGame[LAST_GAME_AWAY_ABBREV];
+    let lastGameHomeScore = lastGame[LAST_GAME_HOME_SCORE];
+    let lastGameHomeAbbrev = lastGame[LAST_GAME_HOME_ABBREV];
+
+    let opLastGameAwayScore = opLastGame[LAST_GAME_AWAY_SCORE];
+    let opLastGameAwayAbbrev = opLastGame[LAST_GAME_AWAY_ABBREV];
+    let opLastGameHomeScore = opLastGame[LAST_GAME_HOME_SCORE];
+    let opLastGameHomeAbbrev = opLastGame[LAST_GAME_HOME_ABBREV];
+
     app.get('/teamStats', (req, res) => {
         const sendData =  {
             teamWs: teamWins,
@@ -81,7 +98,15 @@ async function updateTeamInfo(teamAbbrev, oppAbbrev) {
             opLTenW: opLastTenWins,
             opLTenL: opLastTenLosses,
             opLTenOTL: opLastTenOtLosses,
-            opDiv: opDivision
+            opDiv: opDivision,
+            lastGameAScore: lastGameAwayScore,
+            lastGameAAbbrev: lastGameAwayAbbrev,
+            lastGameHScore: lastGameHomeScore,
+            lastGameHAbbrev: lastGameHomeAbbrev,
+            opLastGameAScore: opLastGameAwayScore,
+            opLastGameAAbbrev: opLastGameAwayAbbrev,
+            opLastGameHScore: opLastGameHomeScore,
+            opLastGameHAbbrev: opLastGameHomeAbbrev
         };
         res.json(sendData);
     });
@@ -121,6 +146,26 @@ async function getMatchupData(teamAbbrev) {
             returnArray[DIVISION_NAME] = teamStandings.divisionName;
             return returnArray;
         }
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
+async function getLastGameData(teamAbbrev) {
+    try {
+        const gamesURL = `https://api-web.nhle.com/v1/club-schedule-season/${teamAbbrev}/now`;
+        const response = await fetch(gamesURL);
+        if (!response.ok) {
+            throw new Error(`Error found. ${response.status}`);
+        }
+        const gameValues = await response.json();
+        const gameInfo = gameValues.games.findLast((game) => game.gameState === 'OFF');
+        if (!gameInfo) {
+            return [0, 'N/A', 0, 'N/A'];
+        }
+        const awayTeam = gameInfo.awayTeam;
+        const homeTeam = gameInfo.homeTeam;
+        return [awayTeam.score, awayTeam.abbrev, homeTeam.score, homeTeam.abbrev];
     } catch (error) {
         console.error(error.message);
     }
