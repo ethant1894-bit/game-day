@@ -1,16 +1,34 @@
 import teamLogo from './assets/calgary-flames-logo.png'
 import oppLogo from './assets/oilers-logo.svg'
+import { useState, useEffect } from 'react';
 
 function Body() {
+
+    const [backendData, setBackendData] = useState(null);
+    const [loading, setLoading] = useState(true);
+    useEffect(() => {
+        fetch('http://localhost:5000/teamStats').then((response) => response.json()).then((data) => {
+            setBackendData(data);
+            setLoading(false);
+        }).catch((error) => {
+            console.error("Data was unable to be fetched: ", error)
+            setLoading(false);
+        });
+        
+    }, []);
+
+    if (loading) {
+        return <p>Loading data...</p>;
+    }
     // Placeholder Values
     let teamName = 'Calgary Flames';
     let opponentName = 'Edmonton Oilers';
-    let wins = 0;
-    let losses = 0;
-    let otLosses = 0;
+    let wins = backendData.teamWs;
+    let losses = backendData.teamLs;
+    let otLosses = backendData.teamOTLs;
     let record = standings(wins, losses, otLosses);
-    let divisionRank = '1st';
-    let leagueRank = '1st';
+    let divisionRank = standingEnding(backendData.teamDivRank);
+    let leagueRank = standingEnding(backendData.teamLeagueRank);
     let division = 'Pacific';
     let opWins = 0;
     let opLosses = 0;
@@ -19,26 +37,27 @@ function Body() {
     let opDivisionRank = '31st';
     let opLeagueRank = '31st';
     let opDivision = 'Pacific';
-    let teamStreakCount = '0';
-    let teamStreakCode = 'W';
+    let teamStreakCount = backendData.teamStreakL;
+    let teamStreakCode = backendData.teamStreakT;
     let opStreakCount = '0';
     let opStreakCode = 'L';
-    let teamLastTenWins = 0;
-    let teamLastTenLosses = 0;
-    let teamLastTenOtLosses = 0;
+    let teamLastTenWins = backendData.teamLTenW;
+    let teamLastTenLosses = backendData.teamLTenL;
+    let teamLastTenOtLosses = backendData.teamLTenOTL;
     let teamLastTenRecord = standings(teamLastTenWins, teamLastTenLosses, teamLastTenOtLosses);
     let opLastTenWins = 0;
     let opLastTenLosses = 0;
     let opLastTenOtLosses = 0;
     let opLastTenRecord = standings(opLastTenWins, opLastTenLosses, opLastTenOtLosses);
-    let teamGoalsFor = 0;
-    let teamGoalsAgainst = 0;
+    let teamGoalsFor = backendData.teamGF;
+    let teamGoalsAgainst = backendData.teamGA;
     let teamGoalDiff = teamGoalsFor - teamGoalsAgainst;
     let opGoalsFor = 0;
     let opGoalsAgainst = 30;
     let opGoalDiff = opGoalsFor - opGoalsAgainst;
+    
 
-    return(
+    return(      
         <>
             <div className='sideBySideContainer'>
                 <div className='teamBox ourTeam'>
@@ -89,11 +108,11 @@ function Body() {
             <div className='sideBySideContainer'>
                 <div className='teamBox ourTeam'>
                     <h3 className='scoreTitle'>Last Game: </h3><br></br>
-                    <h2>CGY 5 - VAN 2</h2>
+                    <h2>PLACEHOLDER TEXT</h2>
                 </div>
                 <div className='teamBox opponentTeam'>
                     <h3 className='scoreTitle'>Last Game:</h3> <br></br>
-                    <h2>EDM 0 - WPG 3</h2>
+                    <h2>PLACERHOLDER TEXT</h2>
                 </div>
             </div>
         </>
@@ -104,3 +123,14 @@ function standings(wins, losses, overtimeLosses) {
     return `${wins}-${losses}-${overtimeLosses}`;
 }
 export default Body
+
+function standingEnding(rank) {
+    let lastDigitOfRank = rank % 10;
+    if (lastDigitOfRank == 1) {
+        return rank + "st";
+    } else if (lastDigitOfRank == 2) {
+        return rank + "nd";
+    } else {
+        return rank + "th";
+    }
+}
