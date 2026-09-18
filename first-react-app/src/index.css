@@ -5,17 +5,18 @@
 
   /* Team Colour Vars */
 
-  --team-primary: var(--flames-primary);
-  --team-secondary: var(--flames-secondary);
-  --team-accent: var(--flames-accent);
+  --team-primary: var(--CGY-primary);
+  --team-secondary: var(--CGY-secondary);
+  --team-accent: var(--CGY-accent);
   
   --opponent-primary: navy;
 
   /* Team Colour Constants */
   
-  --flames-primary: rgba(200, 16, 46, 1.0);
-  --flames-accent: rgba(241, 190, 72, 1.0);
-  --flames-secondary: rgba(255, 255, 255, 1.0);
+  --CGY-primary: rgba(200, 16, 46, 1.0);
+  --CGY-accent: rgba(241, 190, 72, 1.0);
+  --CGY-secondary: rgba(255, 255, 255, 1.0);
+  
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
@@ -52,9 +53,18 @@
   }
 }
 
+h6 {
+  color: var(--team-secondary);
+  font-size: 13px;
+}
+
 body {
   background-image: url("./assets/cracked_ice.png");
   margin: 0;
+}
+
+body::-webkit-scrollbar {
+  display: none;
 }
 
 #root {
@@ -93,8 +103,12 @@ p {
 
 
 h4 {
-  font-size: 15px;
-  color: var(--team-accent);
+  font-size: 19px;
+  color: var(--team-secondary);
+  margin-bottom: 4px;
+  margin-top: 4px;
+  margin-left: 4px;
+  font-weight: 500;
 }
 
 .bodyH3 {
@@ -147,14 +161,18 @@ nav {
 
 .navBarLink {
   color: var(--team-primary);
-  min-height: 45px;
+  background: var(--team-accent);
+  border-radius: 9px;
+  border: 3px solid var(--team-accent);
+  min-height: 30px;
   display: flex; 
   align-items: center;
   transition: transform 0.3s; 
+  font-size: 14px;
 }
 
 .navBarLink:hover {
-  transform: scale(1.1);
+  transform: scale(1.4);
 }
 
 .title {
@@ -195,6 +213,7 @@ nav {
 }
 
 .sideBySideContainer {
+  background-color: --team-primary;
   display: flex;
   animation: fade-in 3s;
 }
@@ -202,8 +221,8 @@ nav {
 .teamBox {
   flex: 1;
   transition: transform 0.3s;
-
 }
+
 
 .teamBox:hover {
   position: relative;
@@ -246,3 +265,7 @@ h2 {
     opacity: 1.0;
   }
 }
+
+/* WHY DID I CHOOSE SUCH INCONSISTENT NAMING SYSTEMS: 
+BOTH 'OUR' and 'TEAM' REFER TO THE SAME TEAM. 
+'THEIR' and 'OPP/OP' IS THE OTHER TEAM. */

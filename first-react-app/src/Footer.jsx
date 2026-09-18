@@ -7,7 +7,7 @@ function Footer() {
                 <h3 className="bodyH3">{gameDayDate}</h3>
             </div>
             <div className="footer">
-                <h4>Created by Ethan Tino</h4>
+                <h6>Created by Ethan Tino</h6>
             </div>
             <div className="yellowDiv">
                 <h3 className='bodyH3'>Not affiliated with the NHL.</h3>
