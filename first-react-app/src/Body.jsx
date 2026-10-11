@@ -21,8 +21,8 @@ function Body() {
         return <p>Loading data...</p>;
     }
     // Placeholder Values
-    let teamName = 'Calgary Flames';
-    let opponentName = 'Edmonton Oilers';
+    let teamName = backendData.teamFullName;
+    let opponentName = backendData.opFullName;
     let wins = backendData.teamWs;
     let losses = backendData.teamLs;
     let otLosses = backendData.teamOTLs;
@@ -135,11 +135,14 @@ export default Body
 
 function standingEnding(rank) {
     let lastDigitOfRank = rank % 10;
-    if (lastDigitOfRank == 1) {
+    if (lastDigitOfRank == 1 && rank == 11) {
         return rank + "st";
-    } else if (lastDigitOfRank == 2) {
+    } else if (lastDigitOfRank == 2 && rank != 12) {
         return rank + "nd";
-    } else {
+    } else if (lastDigitOfRank == 3 && rank != 13) {
+        return rank + "rd"
+    } 
+    else {
         return rank + "th";
     }
 }

@@ -17,15 +17,23 @@ const L_TEN_WINS = 9;
 const L_TEN_LOSSES = 10;
 const L_TEN_OT_LOSSES = 11;
 const DIVISION_NAME = 12;
+const TEAM_NAME = 13;
+const OPPONENT_NAME = 14;
 
 const LAST_GAME_AWAY_SCORE = 0;
 const LAST_GAME_AWAY_ABBREV = 1;
 const LAST_GAME_HOME_SCORE = 2;
 const LAST_GAME_HOME_ABBREV = 3;
 
+
+
 app.use(cors());
 app.use(express.json());
-updateTeamInfo('CGY', 'EDM');
+selectedTeam = 'CGY';
+(async () => {
+    enemyTeam = await getGameOpponent(selectedTeam);
+    updateTeamInfo(selectedTeam, enemyTeam);
+})();
 
 async function updateTeamInfo(teamAbbrev, oppAbbrev) {
     let teamValues = await getMatchupData(teamAbbrev);
@@ -71,6 +79,9 @@ async function updateTeamInfo(teamAbbrev, oppAbbrev) {
     let opLastGameHomeScore = opLastGame[LAST_GAME_HOME_SCORE];
     let opLastGameHomeAbbrev = opLastGame[LAST_GAME_HOME_ABBREV];
 
+    let teamName = teamValues[TEAM_NAME];
+    let opName = opValues[TEAM_NAME];
+
     app.get('/teamStats', (req, res) => {
         const sendData =  {
             teamWs: teamWins,
@@ -106,7 +117,9 @@ async function updateTeamInfo(teamAbbrev, oppAbbrev) {
             opLastGameAScore: opLastGameAwayScore,
             opLastGameAAbbrev: opLastGameAwayAbbrev,
             opLastGameHScore: opLastGameHomeScore,
-            opLastGameHAbbrev: opLastGameHomeAbbrev
+            opLastGameHAbbrev: opLastGameHomeAbbrev,
+            teamFullName: teamName,
+            opFullName: opName
         };
         res.json(sendData);
     });
@@ -144,6 +157,7 @@ async function getMatchupData(teamAbbrev) {
             returnArray[L_TEN_LOSSES] = teamStandings.l10Losses;
             returnArray[L_TEN_OT_LOSSES] = teamStandings.l10OtLosses;
             returnArray[DIVISION_NAME] = teamStandings.divisionName;
+            returnArray[TEAM_NAME] = teamStandings.teamName.default;
             return returnArray;
         }
     } catch (error) {
@@ -159,7 +173,7 @@ async function getLastGameData(teamAbbrev) {
             throw new Error(`Error found. ${response.status}`);
         }
         const gameValues = await response.json();
-        const gameInfo = gameValues.games.findLast((game) => game.gameState === 'OFF');
+        const gameInfo = gameValues.games.findLast((game) => game.gameState === 'OFF' || game.gameState === 'FINAL');
         if (!gameInfo) {
             return [0, 'N/A', 0, 'N/A'];
         }
@@ -170,3 +184,40 @@ async function getLastGameData(teamAbbrev) {
         console.error(error.message);
     }
 }
+
+async function updateStatLeaders() {
+
+}
+
+async function getGameOpponent(teamAbbrev) {
+    try {
+        const url = `https://api-web.nhle.com/v1/club-schedule-season/${teamAbbrev}/now`;
+        const apiResponse = await fetch(url);
+        if (!apiResponse.ok) {
+            throw new Error(`Error found. ${apiResponse.ok}`);
+        }
+
+        const gameValues = await apiResponse.json();
+        
+        const gameInfo = gameValues.games.find((game) => game.gameState === 'PRE' || game.gameState === 'FUT');
+        const awayTeam = gameInfo.awayTeam.abbrev;
+        const homeTeam = gameInfo.homeTeam.abbrev;
+        if (awayTeam == teamAbbrev) {
+            return homeTeam;
+        } else {
+            return awayTeam;
+        }
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
+/* async function getStatLeaders(teamAbbrev) {
+    const statLeadURL = `https://api-web.nhle.com/v1/club-stats/${teamAbbrev}/now`;
+    try {
+        const apiResponse = await fetch(statLeadURL);
+
+    } catch (error) {
+        console.error(error.message);
+    }  
+} */
