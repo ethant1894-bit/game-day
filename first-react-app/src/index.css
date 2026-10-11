@@ -2,21 +2,144 @@
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
-
+ 
   /* Team Colour Vars */
 
   --team-primary: var(--CGY-primary);
   --team-secondary: var(--CGY-secondary);
   --team-accent: var(--CGY-accent);
   
-  --opponent-primary: navy;
+  --opponent-primary: #1A1A1A;
 
   /* Team Colour Constants */
   
+  --ANA-primary: #F47A38;
+  --ANA-secondary: black;
+  --ANA-accent: #B9975B;
+
+  --BOS-primary: #FFB81C;
+  --BOS-secondary: white;
+  --BOS-accent: #000000;
+
+  --BUF-primary: #002654;
+  --BUF-secondary: #FFFFFF;
+  --BUF-accent: #FCB514;
+
   --CGY-primary: rgba(200, 16, 46, 1.0);
   --CGY-accent: rgba(241, 190, 72, 1.0);
   --CGY-secondary: rgba(255, 255, 255, 1.0);
+
+  --CAR-primary: #CC0000;
+  --CAR-accent: #000000;
+  --CAR-secondary: white;
+
+  --CHI-primary: #CF0A2C;
+  --CHI-accent: #000000;
+  --CHI-secondary: white;
+
+  --COL-primary: #6F263D;
+  --COL-accent: #A2AAAD;
+  --COL-secondary: white;
+
+  --CBJ-primary: #002654;
+  --CBJ-accent: #CE1126;
+  --CBJ-secondary: white;
+
+  --DAL-primary: #006847;
+  --DAL-secondary: white;
+  --DAL-accent: black;
   
+  --DET-primary: #CE1126;
+  --DET-secondary: white;
+  --DET-accent: white;
+
+  --EDM-primary: #041E42;
+  --EDM-secondary: white;
+  --EDM-accent: #FF4C00;
+
+  --FLA-primary: #C8102E;
+  --FLA-secondary: white;
+  --FLA-accent: #B9975B;
+
+  --LAK-primary: black;
+  --LAK-accent: #A2AAAD;
+  --LAK-secondary: white;
+
+  --MIN-primary: #024930;
+  --MIN-accent: #A6192E;
+  --MIN-secondary: #e2d6b5;
+
+  --MTL-primary: #AF1E2D;
+  --MTL-accent: #192168;
+  --MTL-secondary: white;
+
+  --NSH-primary: #FFB81C;
+  --NSH-secondary: white;
+  --NSH-accent: #041E42;
+
+  --NJD-primary: #CE1126;
+  --NJD-secondary: white;
+  --NJD-accent: black;
+
+  --NYI-primary: #00539B;
+  --NYI-accent: #F47D30;
+  --NYI-secondary: white;
+
+  --NYR-primary: #0038A8;
+  --NYR-secondary: white;
+  --NYR-accent: #CE1126;
+
+  --OTT-primary: #C52032;
+  --OTT-secondary: white;
+  --OTT-accent: black;
+
+  --PHI-primary: #F74902;
+  --PHI-accent: black;
+  --PHI-secondary: white;
+
+  --PIT-primary: black;
+  --PIT-accent: #FCB514;
+  --PIT-secondary: white;
+
+  --SJS-primary: #006D75;
+  --SJS-accent: black;
+  --SJS-secondary: white;
+
+  --SEA-primary: #001628;
+  --SEA-accent: #99D9D9;
+  --SEA-secondary: white;
+
+  --STL-primary: #016bc4;
+  --STL-accent: #fed257;
+  --STL-secondary: white;
+
+  --TBL-primary: #002868;
+  --TBL-secondary: white;
+  --TBL-accent: #00203A;
+
+  --TOR-primary: #00205B;
+  --TOR-accent: white;
+  --TOR-secondary: #00203A;
+
+  --UTA-primary: #010101;
+  --UTA-accent: #69B3E7;
+  --UTA-secondary: white;
+
+  --VAN-primary: #00205B;
+  --VAN-accent: #00843D;
+  --VAN-secondary: white;
+
+  --VGK-primary: #333F42;
+  --VGK-accent: #B4975A;
+  --VGK-secondary: white;
+
+  --WSH-primary: #C8102E;
+  --WSH-secondary: white;
+  --WSH-accent: #041E42;
+
+  --WPG-primary: #041E42;
+  --WPG-accent: #AC162C;
+  --WPG-secondary: #A2AAAD;
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;

@@ -18,7 +18,7 @@ const L_TEN_LOSSES = 10;
 const L_TEN_OT_LOSSES = 11;
 const DIVISION_NAME = 12;
 const TEAM_NAME = 13;
-const OPPONENT_NAME = 14;
+const TEAM_LOGO = 14;
 
 const LAST_GAME_AWAY_SCORE = 0;
 const LAST_GAME_AWAY_ABBREV = 1;
@@ -29,10 +29,11 @@ const LAST_GAME_HOME_ABBREV = 3;
 
 app.use(cors());
 app.use(express.json());
-selectedTeam = 'CGY';
+selectedTeam = 'EDM';
 (async () => {
     enemyTeam = await getGameOpponent(selectedTeam);
     updateTeamInfo(selectedTeam, enemyTeam);
+
 })();
 
 async function updateTeamInfo(teamAbbrev, oppAbbrev) {
@@ -82,8 +83,12 @@ async function updateTeamInfo(teamAbbrev, oppAbbrev) {
     let teamName = teamValues[TEAM_NAME];
     let opName = opValues[TEAM_NAME];
 
+    let teamLogo = teamValues[TEAM_LOGO];
+    let opLogo = opValues[TEAM_LOGO]
+
     app.get('/teamStats', (req, res) => {
         const sendData =  {
+            teamAbbr: teamAbbrev,
             teamWs: teamWins,
             teamLs: teamLosses,
             teamOTLs: teamOtLosses,
@@ -97,6 +102,7 @@ async function updateTeamInfo(teamAbbrev, oppAbbrev) {
             teamLTenL: teamLastTenLosses,
             teamLTenOTL: teamLastTenOtLosses,
             teamDiv: teamDivison,
+            opAbbr: oppAbbrev,
             opWs: opWins,
             opLs: opLosses,
             opOTLs: opOtLosses,
@@ -119,14 +125,14 @@ async function updateTeamInfo(teamAbbrev, oppAbbrev) {
             opLastGameHScore: opLastGameHomeScore,
             opLastGameHAbbrev: opLastGameHomeAbbrev,
             teamFullName: teamName,
-            opFullName: opName
+            opFullName: opName,
+            teamLogo: teamLogo,
+            opLogo: opLogo
         };
         res.json(sendData);
     });
 
-    app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
-    })
+
 }
 
 async function getMatchupData(teamAbbrev) {
@@ -158,6 +164,7 @@ async function getMatchupData(teamAbbrev) {
             returnArray[L_TEN_OT_LOSSES] = teamStandings.l10OtLosses;
             returnArray[DIVISION_NAME] = teamStandings.divisionName;
             returnArray[TEAM_NAME] = teamStandings.teamName.default;
+            returnArray[TEAM_LOGO] = teamStandings.teamLogo;
             return returnArray;
         }
     } catch (error) {
@@ -199,7 +206,7 @@ async function getGameOpponent(teamAbbrev) {
 
         const gameValues = await apiResponse.json();
         
-        const gameInfo = gameValues.games.find((game) => game.gameState === 'PRE' || game.gameState === 'FUT');
+        const gameInfo = gameValues.games.find((game) => game.gameState === 'PRE' || game.gameState === 'FUT' || game.gameState === 'LIVE');
         const awayTeam = gameInfo.awayTeam.abbrev;
         const homeTeam = gameInfo.homeTeam.abbrev;
         if (awayTeam == teamAbbrev) {
@@ -221,3 +228,7 @@ async function getGameOpponent(teamAbbrev) {
         console.error(error.message);
     }  
 } */
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+})

@@ -17,10 +17,24 @@ function Body() {
         
     }, []);
 
+  useEffect(() => {
+    if (backendData?.teamAbbr) {
+      let teamAbbrev = backendData.teamAbbr;
+      document.documentElement.style.setProperty('--team-primary', `var(--${teamAbbrev}-primary)`);
+      document.documentElement.style.setProperty('--team-secondary', `var(--${teamAbbrev}-secondary)`);
+      document.documentElement.style.setProperty('--team-accent', `var(--${teamAbbrev}-accent)`);
+    }
+  }, [backendData]);
+
+
     if (loading) {
         return <p>Loading data...</p>;
     }
-    // Placeholder Values
+
+    if (!backendData) {
+        return <p>Error loading team data.</p>;
+    }
+
     let teamName = backendData.teamFullName;
     let opponentName = backendData.opFullName;
     let wins = backendData.teamWs;
@@ -66,6 +80,9 @@ function Body() {
     let opLastGameHomeScore = backendData.opLastGameHScore;
     let opLastGameHomeAbbrev = backendData.opLastGameHAbbrev;
 
+    let teamLogo = backendData.teamLogo;
+    let opLogo = backendData.opLogo;
+
     return(      
         <>
             <div className='sideBySideContainer'>
@@ -74,7 +91,7 @@ function Body() {
                     </img>
                 </div>
                 <div className='teamBox opponentTeam'>
-                    <img className='logo' src={oppLogo}></img>
+                    <img className='logo' src={opLogo}></img>
                 </div>
             </div>
             <div className='sideBySideContainer'>
