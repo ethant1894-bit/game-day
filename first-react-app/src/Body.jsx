@@ -1,5 +1,3 @@
-import teamLogo from './assets/calgary-flames-logo.png'
-import oppLogo from './assets/oilers-logo.svg'
 import { useState, useEffect } from 'react';
 
 function Body() {

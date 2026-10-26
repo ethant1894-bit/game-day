@@ -29,7 +29,7 @@ const LAST_GAME_HOME_ABBREV = 3;
 
 app.use(cors());
 app.use(express.json());
-selectedTeam = 'CBJ';
+selectedTeam = 'CGY';
 (async () => {
     enemyTeam = await getGameOpponent(selectedTeam);
     await updateTeamInfo(selectedTeam, enemyTeam);
