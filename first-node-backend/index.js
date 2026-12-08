@@ -25,22 +25,32 @@ const LAST_GAME_AWAY_ABBREV = 1;
 const LAST_GAME_HOME_SCORE = 2;
 const LAST_GAME_HOME_ABBREV = 3;
 
+const OPPONENT = 0;
+const GAME_DATE = 1;
 
+const GOAL_LEADERS = 0;
+const ASSIST_LEADERS = 1;
+const POINT_LEADERS = 2;
+const PLUS_MINUS_LEADERS = 3;
+// const GAA_LEADERS = 4;
+const SAVE_PERCENTAGE_LEADERS = 4;
 
 app.use(cors());
 app.use(express.json());
 selectedTeam = 'CGY';
 (async () => {
     enemyTeam = await getGameOpponent(selectedTeam);
-    await updateTeamInfo(selectedTeam, enemyTeam);
+    await updateTeamInfo(selectedTeam, enemyTeam[OPPONENT], enemyTeam[GAME_DATE]);
 
 })();
 
-async function updateTeamInfo(teamAbbrev, oppAbbrev) {
+async function updateTeamInfo(teamAbbrev, oppAbbrev, date) {
     let teamValues = await getMatchupData(teamAbbrev);
     let opValues = await getMatchupData(oppAbbrev);
     let lastGame = await getLastGameData(teamAbbrev);
     let opLastGame = await getLastGameData(oppAbbrev);
+    let teamStatLeaders = await getStatLeaders(teamAbbrev);
+    let opStatLeaders = await getStatLeaders(oppAbbrev);
 
     let teamWins = teamValues[WINS];
     let teamLosses = teamValues[LOSSES];
@@ -86,6 +96,20 @@ async function updateTeamInfo(teamAbbrev, oppAbbrev) {
     let teamLogo = teamValues[TEAM_LOGO];
     let opLogo = opValues[TEAM_LOGO]
 
+    let teamGoalLeaders = teamStatLeaders[GOAL_LEADERS];
+    let teamAssistLeaders = teamStatLeaders[ASSIST_LEADERS];
+    let teamPointLeaders = teamStatLeaders[POINT_LEADERS];
+    let teamPlusMinusLeaders = teamStatLeaders[PLUS_MINUS_LEADERS];
+    // let teamGAALeaders = teamStatLeaders[GAA_LEADERS];
+    let teamSavePercentageLeaders = teamStatLeaders[SAVE_PERCENTAGE_LEADERS];
+
+    let opGoalLeaders = opStatLeaders[GOAL_LEADERS];
+    let opAssistLeaders = opStatLeaders[ASSIST_LEADERS];
+    let opPointLeaders = opStatLeaders[POINT_LEADERS];
+    let opPlusMinusLeaders = opStatLeaders[PLUS_MINUS_LEADERS];
+    // let opGAALeaders = opStatLeaders[GAA_LEADERS];
+    let opSavePercentageLeaders = opStatLeaders[SAVE_PERCENTAGE_LEADERS];
+
     app.get('/teamStats', (req, res) => {
         const sendData =  {
             teamAbbr: teamAbbrev,
@@ -127,10 +151,31 @@ async function updateTeamInfo(teamAbbrev, oppAbbrev) {
             teamFullName: teamName,
             opFullName: opName,
             teamLogo: teamLogo,
-            opLogo: opLogo
+            opLogo: opLogo,
+            gameDate: date
         };
         res.json(sendData);
     });
+
+    app.get('/statLeaders', (req, res) => {
+        const sendData = {
+            teamAbbr: teamAbbrev,
+            teamGoalLeaders: teamGoalLeaders,
+            teamAssistLeaders: teamAssistLeaders,
+            teamPointLeaders: teamPointLeaders,
+            teamPlusMinusLeaders: teamPlusMinusLeaders,
+            // teamGAALeaders: teamGAALeaders,
+            teamSavePercentageLeaders: teamSavePercentageLeaders,
+
+            opGoalLeaders: opGoalLeaders,
+            opAssistLeaders: opAssistLeaders,
+            opPointLeaders: opPointLeaders,
+            opPlusMinusLeaders: opPlusMinusLeaders,
+            // opGAALeaders: opGAALeaders,
+            opSavePercentageLeaders: opSavePercentageLeaders
+        };
+        res.json(sendData);
+    })
 
 
 }
@@ -192,10 +237,6 @@ async function getLastGameData(teamAbbrev) {
     }
 }
 
-async function updateStatLeaders() {
-
-}
-
 async function getGameOpponent(teamAbbrev) {
     try {
         const url = `https://api-web.nhle.com/v1/club-schedule-season/${teamAbbrev}/now`;
@@ -210,24 +251,65 @@ async function getGameOpponent(teamAbbrev) {
         const awayTeam = gameInfo.awayTeam.abbrev;
         const homeTeam = gameInfo.homeTeam.abbrev;
         if (awayTeam == teamAbbrev) {
-            return homeTeam;
+            return [homeTeam, new Date(gameInfo.startTimeUTC).toLocaleString()];
         } else {
-            return awayTeam;
+            return [awayTeam, new Date(gameInfo.startTimeUTC).toLocaleString()];
         }
     } catch (error) {
         console.error(error.message);
     }
 }
 
-/* async function getStatLeaders(teamAbbrev) {
+async function getStatLeaders(teamAbbrev) {
     const statLeadURL = `https://api-web.nhle.com/v1/club-stats/${teamAbbrev}/now`;
+    let arrayOfStatArrays;
     try {
-        const apiResponse = await fetch(statLeadURL);
+        const apiResponse = await fetch(
+            `https://api-web.nhle.com/v1/club-stats/${teamAbbrev}/now`
+        );
 
+        if (!apiResponse.ok) {
+            throw new Error(`NHL API error: ${apiResponse.status}`);
+        }
+
+        const data = await apiResponse.json();
+
+        // Top 3 goal scorers
+        const topGoalScorers = [...data.skaters]
+            .sort((a, b) => b.goals - a.goals)
+            .slice(0, 3);
+
+        // Top 3 assist getters
+        const topAssistGetters = [...data.skaters]
+            .sort((a, b) => b.assists - a.assists)
+            .slice(0, 3);
+
+        // Top 3 point scorers
+        const topPointScorers = [...data.skaters]
+            .sort((a, b) => b.points - a.points)
+            .slice(0, 3);
+
+        // Top 3 plus/minus
+        const topPlusMinus = [...data.skaters]
+            .sort((a, b) => b.plusMinus - a.plusMinus)
+            .slice(0, 3);
+
+        // Top 3 lowest goals against
+        //const topGoalsAgainst = [...data.goalies]
+            //.sort((a, b) => a.goalsAgainst - b.goalsAgainst)
+            //.slice(0, 3);
+
+        // Top 3 save percentages
+        const topSavePercentage = [...data.goalies]
+            .sort((a, b) => b.savePercentage - a.savePercentage)
+            .slice(0, 3);
+
+        return arrayOfStatArrays = [topGoalScorers, topAssistGetters, topPointScorers, topPlusMinus, topSavePercentage];
     } catch (error) {
         console.error(error.message);
-    }  
-} */
+    }
+}
+
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);

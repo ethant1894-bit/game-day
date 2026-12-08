@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 
+
+
 function Body() {
 
     const [backendData, setBackendData] = useState(null);
@@ -80,7 +82,8 @@ function Body() {
 
     let teamLogo = backendData.teamLogo;
     let opLogo = backendData.opLogo;
-
+    
+    let gameDate = backendData.gameDate;
     return(      
         <>
             <div className='sideBySideContainer'>
@@ -138,6 +141,9 @@ function Body() {
                     <h3 className='scoreTitle'>Last Game:</h3> <br></br>
                     <h2>{opLastGameAwayAbbrev} {opLastGameAwayScore} - {opLastGameHomeScore} {opLastGameHomeAbbrev}</h2>
                 </div>
+            </div>
+            <div className="yellowDiv">
+                <h3 className="bodyH3">Game Time: {gameDate}</h3>
             </div>
         </>
     );

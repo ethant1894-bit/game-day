@@ -232,6 +232,7 @@ h4 {
   margin-top: 4px;
   margin-left: 4px;
   font-weight: 500;
+  text-align: left;
 }
 
 .bodyH3 {
@@ -380,7 +381,16 @@ h2 {
   margin-bottom: 0px;
 }
 
-
+#startDate {
+  background-color: var(--team-primary);
+  border-bottom: 30px solid var(--team-accent);
+  color: var(--team-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  max-height: 30px;
+}
 @keyframes fade-in {
   from {
     opacity: 0;

@@ -3,9 +3,9 @@ function Footer() {
     const gameDayDate = currentDate.toLocaleDateString();
     return(
         <footer>
-            <div className="yellowDiv">
+            {/*<div className="yellowDiv">
                 <h3 className="bodyH3">{gameDayDate}</h3>
-            </div>
+            </div>*/}
             <div className="footer">
                 <h6>Created by Ethan Tino</h6>
             </div>
